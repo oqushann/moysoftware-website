@@ -112,7 +112,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,16,13,.92);backdrop-f
 
 <style id="nfc-demo-launch-style">
 /* NFC tanıtım ekranı kapanana kadar misafir rehberinin kaydırılmasını engelle */
-#guest-demo-scroll.nfc-demo-pending{overflow:hidden!important;touch-action:none!important;overscroll-behavior:none!important}
+#guest-demo-scroll.nfc-demo-pending{overflow-y:hidden!important;overflow-x:hidden!important;touch-action:pan-y!important;overscroll-behavior:auto!important}
+#guest-demo-scroll.nfc-demo-pending .nfc-demo-launch{pointer-events:none!important;touch-action:pan-y!important}
+#guest-demo-scroll.nfc-demo-pending .nfc-launch-action{pointer-events:auto!important;cursor:pointer}
 .demo-screen{position:relative}
 .nfc-demo-launch{
   position:absolute;inset:0;z-index:20;width:100%;height:100%;min-height:530px;
@@ -534,8 +536,31 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,16,13,.92);backdrop-f
 }
 @media(prefers-reduced-motion:reduce){.admin-launch-cta{animation:none}.admin-panel-launch{transition:none}}
 </style>
-
-
+<style id="hotelguide-demo-page-scroll-fix">
+.admin-live-demo{touch-action:pan-y}
+.admin-live-demo.is-pending > :not(.admin-panel-launch){pointer-events:none!important}
+.admin-live-demo.is-pending .admin-panel-launch{pointer-events:none!important;touch-action:pan-y!important}
+.admin-live-demo.is-pending .admin-launch-cta{pointer-events:auto!important;cursor:pointer}
+.hg-contact-section{padding:clamp(68px,8vw,112px) 0;scroll-margin-top:96px}
+.hg-contact-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(34px,6vw,80px);align-items:start;padding:clamp(22px,3vw,38px);border:1px solid var(--line,rgba(255,255,255,.13));background:linear-gradient(135deg,#14251b,#0b120e 66%)}
+.hg-contact-intro h2{margin:20px 0 22px;font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-spacing:-.055em}
+.hg-contact-intro h2 span{color:var(--green,#4cc58e)}
+.hg-contact-intro>p{max-width:470px;color:var(--muted,#aab2ae);font-size:14px;line-height:1.9}
+.hg-contact-meta{display:flex;flex-direction:column;gap:7px;margin-top:36px;color:#c7d2ca;font-size:12px;line-height:1.7}
+.hg-contact-meta strong{font-size:11px;letter-spacing:.04em}.hg-contact-meta span{color:var(--muted,#aab2ae)}
+.hg-contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:clamp(20px,2.5vw,30px);border:1px solid rgba(255,255,255,.13);background:#0b120e;min-width:0}
+.hg-field{display:flex;flex-direction:column;gap:8px;min-width:0}.hg-field.full{grid-column:1/-1}
+.hg-field label{color:#c7d2ca;font-size:10px;font-weight:700;letter-spacing:.08em}
+.hg-field input,.hg-field select,.hg-field textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:0;outline:none;padding:14px 13px;color:var(--ink,#edf2ed);background:#111d16;font:inherit;font-size:12px;line-height:1.5}
+.hg-field input:focus,.hg-field select:focus,.hg-field textarea:focus{border-color:var(--green,#4cc58e)}
+.hg-field input::placeholder,.hg-field textarea::placeholder{color:#77847b}.hg-field select option{background:#111d16;color:#edf2ed}
+.hg-field textarea{min-height:116px;resize:vertical}
+.hg-submit{display:inline-flex;align-items:center;justify-content:center;gap:22px;width:min(100%,292px);min-height:52px;border:0;border-radius:0;padding:13px 20px;color:#07110b;background:var(--green,#4cc58e);font-family:inherit;font-size:13px;font-weight:700;line-height:1.4;cursor:pointer;transition:transform .2s ease,filter .2s ease}
+.hg-submit:hover{transform:translateY(-2px);filter:brightness(1.06)}.hg-submit b{font-size:16px}
+.hg-form-note,.hg-form-status{grid-column:1/-1;margin:0;color:#829087;font-size:10px;line-height:1.65}.hg-form-status{color:var(--green,#4cc58e);display:none}
+@media(max-width:850px){.hg-contact-grid{grid-template-columns:1fr;gap:28px}.hg-contact-intro>p{max-width:620px}.hg-contact-meta{margin-top:22px}}
+@media(max-width:560px){.hg-contact-section{padding:58px 0}.hg-contact-grid{padding:16px;gap:24px}.hg-contact-intro h2{font-size:clamp(34px,9vw,46px)}.hg-contact-form{grid-template-columns:1fr;padding:17px;gap:14px}.hg-field.full{grid-column:auto}.hg-submit{width:100%}.hg-form-note,.hg-form-status{grid-column:auto}}
+</style>
 <style id="hotelguide-nfc-card-layout-correction">
 /* 01 / NFC cards: keep all front- and back-card artwork inside the card faces. */
 .nfc-card-stage{
@@ -757,7 +782,7 @@ h3{
 
 </head>
 <body>
-<header><div class="container nav"><a class="brand" href="/" aria-label="MOY Software ana sayfa"><span class="brand-mark">M</span><span>MOY <small>SOFTWARE</small></span></a><nav aria-label="HotelGuide bölümleri"><a class="nav-home" href="/">Ana sayfa</a><a href="#nfc-kart">NFC Kart</a><a href="#demo">Misafir Deneyimi</a><a href="#faydalar">Otelinize Katkısı</a><a href="#ozellikler">Otel Yönetim Paneli</a><a href="#sss">Sık Sorulanlar</a></nav><a class="nav-cta" href="#demo">Demo talep et ↗</a></div></header>
+<header><div class="container nav"><a class="brand" href="/" aria-label="MOY Software ana sayfa"><span class="brand-mark">M</span><span>MOY <small>SOFTWARE</small></span></a><nav aria-label="HotelGuide bölümleri"><a class="nav-home" href="/">Ana sayfa</a><a href="#nfc-kart">NFC Kart</a><a href="#demo">Misafir Deneyimi</a><a href="#faydalar">Otelinize Katkısı</a><a href="#ozellikler">Otel Yönetim Paneli</a><a href="#sss">Sık Sorulanlar</a></nav><a class="nav-cta" href="#hotelguide-iletisim">Demo talep et ↗</a></div></header>
 <main>
 <section class="container hero">
 <div class="hero-copy"><div class="eyebrow">MOY GUIDE · HOTELGUIDE</div><h1>Otelinizin dijital misafir rehberi.<br/><span>Tek dokunuşla.</span></h1><p class="lead">HotelGuide, misafirlerinizin otel bilgilerine NFC kart veya etiketiyle kolayca ulaşmasını sağlar. Wi-Fi bilgileri, hizmetler, duyurular ve iletişim tek bir mobil deneyimde buluşur.</p><div class="actions"></div><div class="benefits"><div>NFC ile QR kodsuz erişim</div><div>Misafir üyeliği gerektirmez</div><div>Otele özel logo ve renkler</div><div>Kolay içerik yönetim paneli</div></div></div>
@@ -924,7 +949,7 @@ function copyDemoWifi(){if(navigator.clipboard){navigator.clipboard.writeText("1
     <p>Misafirlerinize sunduğunuz bilgileri tek bir yönetim panelinden düzenleyin. Aşağıdaki demo panelinde bölümleri seçin, bilgileri değiştirin ve kaydetmeyi deneyin.</p>
   </div>
 
-  <div class="admin-live-demo">
+  <div class="admin-live-demo is-pending">
     <button class="admin-panel-launch" id="admin-panel-launch" type="button" aria-label="Yönetim paneli demosunu başlat">
       <span class="admin-launch-orbit admin-launch-orbit-one"></span>
       <span class="admin-launch-orbit admin-launch-orbit-two"></span>
@@ -1166,7 +1191,27 @@ function copyDemoWifi(){if(navigator.clipboard){navigator.clipboard.writeText("1
   </div>
   <p class="admin-control-footnote admin-live-footnote">Otelinize özel logo ve renk uyarlamaları MOY Yazılım tarafından gerçekleştirilir.</p>
 </section><section class="container" id="sss"><div class="section-head"><div><div class="eyebrow">05 / SIK SORULANLAR</div><h2>HotelGuide hakkında<br/><span>merak edilenler.</span></h2></div><p>HotelGuide'ı otelinizde kullanma süreci ve misafir deneyimi hakkında kısa yanıtlar.</p></div><div class="grid3"><article class="card"><h3>Misafir uygulama indirmek zorunda mı?</h3><p>Hayır. NFC kart veya etiketi uyumlu telefonla okutarak mobil rehbere erişebilir.</p></article><article class="card"><h3>Otelimizin renkleri ve logosu kullanılabilir mi?</h3><p>Evet. Misafir ekranı otelinizin marka kimliğine uygun şekilde özelleştirilebilir.</p></article><article class="card"><h3>İçerikleri kim günceller?</h3><p>Otel ekibiniz yönetim panelinden ilgili bilgileri düzenleyip güncelleyebilir.</p></article></div></section>
-<section class="container" id="demo"><div class="cta-band"><div><div class="eyebrow">06 / OTELİNİZ İÇİN HOTELGUIDE</div><h2>Misafir deneyiminizi<br/><span>dijitalleştirelim.</span></h2><p>HotelGuide'ın otelinizin ihtiyaçlarına nasıl uyarlanabileceğini birlikte değerlendirelim. Demo ve ürün bilgisi için MOY Yazılım ile iletişime geçin.</p></div><a class="btn primary" href="mailto:info@moysoftware.com?subject=HotelGuide%20Demo%20Talebi">Demo talep et ↗</a></div></section>
+<section class="container hg-contact-section" id="hotelguide-iletisim" aria-labelledby="hg-contact-title">
+  <div class="hg-contact-grid">
+    <div class="hg-contact-intro">
+      <div class="eyebrow">06 / OTELİNİZ İÇİN HOTELGUIDE</div>
+      <h2 id="hg-contact-title">Misafir deneyiminizi<br/><span>dijitalleştirelim.</span></h2>
+      <p>HotelGuide'ın otelinizin ihtiyaçlarına nasıl uyarlanabileceğini birlikte değerlendirelim. Demo ve ürün bilgisi için bize ulaşın.</p>
+      <div class="hg-contact-meta"><strong>MOY SOFTWARE</strong><span>Oteliniz için doğru dijital deneyimi birlikte tasarlayalım.</span></div>
+    </div>
+    <form class="hg-contact-form" id="hotelguideContactForm">
+      <div class="hg-field"><label for="hg-name">AD SOYAD *</label><input id="hg-name" name="name" autocomplete="name" placeholder="Adınız Soyadınız" required /></div>
+      <div class="hg-field"><label for="hg-company">FİRMA / OTEL</label><input id="hg-company" name="company" autocomplete="organization" placeholder="Otelinizin adı" /></div>
+      <div class="hg-field"><label for="hg-email">E-POSTA *</label><input id="hg-email" name="email" type="email" autocomplete="email" placeholder="ornek@otel.com" required /></div>
+      <div class="hg-field"><label for="hg-phone">TELEFON</label><input id="hg-phone" name="phone" type="tel" autocomplete="tel" placeholder="+90" /></div>
+      <div class="hg-field full"><label for="hg-interest">İLGİ ALANI</label><select id="hg-interest" name="interest"><option value="HotelGuide demo talebi">HotelGuide demo talebi</option><option value="Ürün ve fiyat bilgisi">Ürün ve fiyat bilgisi</option><option value="Otel entegrasyonu">Otel entegrasyonu</option><option value="Diğer">Diğer</option></select></div>
+      <div class="hg-field full"><label for="hg-message">MESAJINIZ *</label><textarea id="hg-message" name="message" placeholder="Otelinizden ve ihtiyaçlarınızdan kısaca bahsedin..." required></textarea></div>
+      <button class="hg-submit" type="submit">Demo talebimi ilet <b>↗</b></button>
+      <p class="hg-form-note">Form gönderim altyapısı, kurumsal e-posta ve KVKK bilgilendirmesiyle birlikte yayına geçmeden önce etkinleştirilecektir.</p>
+      <p class="hg-form-status" id="hg-form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
 </main><footer><div class="container footer-row"><span>© <span id="year"></span> MOY Yazılım · HotelGuide</span><a href="/">MOY Yazılım ana sayfası ↗</a><span>Teknoloji · Yenilik · Çözümler</span></div></footer><script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 
 <style>
@@ -2300,8 +2345,24 @@ function copyDemoWifi(){if(navigator.clipboard){navigator.clipboard.writeText("1
   launch.addEventListener('click',()=>{
     if(launch.classList.contains('is-starting'))return;
     launch.classList.add('is-starting');
+    const demoRoot=launch.closest('.admin-live-demo');
+    if(demoRoot) demoRoot.classList.remove('is-pending');
     window.setTimeout(()=>launch.remove(),700);
   },{once:true});
+})();
+</script>
+
+
+<script id="hotelguide-contact-form-preview">
+(function(){
+  const form=document.getElementById('hotelguideContactForm');
+  const status=document.getElementById('hg-form-status');
+  if(!form||!status)return;
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    status.textContent='Form tasarımı hazır. Mesaj gönderimi, kurumsal e-posta ve güvenli form servisi bağlandığında etkinleştirilecek.';
+    status.style.display='block';
+  });
 })();
 </script>
 
